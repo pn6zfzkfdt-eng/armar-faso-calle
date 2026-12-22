@@ -8,7 +8,7 @@
   :root {
     --ink: #1e140e;
     --cream: rgba(255, 250, 240, 0.94);
-    --glass: rgba(20, 14, 24, 0.54);
+    --glass: rgba(20, 14, 24, 0.56);
     --accent: #facc15;
     --green: #22c55e;
     --green-dark: #14532d;
@@ -49,7 +49,7 @@
     z-index: 30;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     max-width: 58vw;
   }
 
@@ -62,16 +62,37 @@
     color: #fff8ea;
     border: 2px solid rgba(255,255,255,0.22);
     border-radius: 999px;
-    padding: 6px 14px;
+    padding: 5px 14px;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     width: fit-content;
   }
 
-  .steps-row {
+  .round-row {
     display: flex;
     gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .round-chip {
+    background: rgba(20, 14, 24, 0.78);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .round-chip.goal { color: #86efac; }
+  .round-chip.round { color: #fde047; }
+
+  .steps-row {
+    display: flex;
+    gap: 5px;
     flex-wrap: wrap;
   }
 
@@ -81,8 +102,8 @@
     color: #e5e7eb;
     border: 2px solid rgba(255,255,255,0.18);
     border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11px;
+    padding: 3px 9px;
+    font-size: 10.5px;
     font-weight: 700;
     transition: all 0.2s;
   }
@@ -96,16 +117,6 @@
     background: #22c55e;
     color: #fff;
     border-color: #14532d;
-  }
-  .step-pill.timer-low {
-    background: #dc2626;
-    color: #fff;
-    border-color: #fecaca;
-    animation: pulseTimer 0.7s infinite alternate;
-  }
-  @keyframes pulseTimer {
-    from { transform: scale(1); }
-    to { transform: scale(1.06); }
   }
 
   /* ---- COMANDA FLOTANTE DISCRETA (ARRIBA DERECHA) ---- */
@@ -183,8 +194,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
+    font-size: 13px;
+    font-weight: 900;
     flex-shrink: 0;
+  }
+  .double-tag {
+    display: inline-block;
+    background: #dc2626;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-top: 2px;
   }
   .ticket-req {
     display: flex;
@@ -214,17 +236,6 @@
     font-size: 10.5px;
     font-weight: 800;
   }
-  .double-badge {
-    margin-top: 6px;
-    background: #fef08a;
-    color: #1e140e;
-    border: 2px solid #1e140e;
-    border-radius: 999px;
-    padding: 3px 8px;
-    font-size: 10.5px;
-    font-weight: 900;
-    text-align: center;
-  }
   .chk {
     background: rgba(0,0,0,0.06);
     border-radius: 6px;
@@ -237,14 +248,14 @@
     color: #14532d;
   }
 
-  /* ---- FILA DE CLIENTES ESPERANDO A UN COSTADO ---- */
+  /* ---- FILA DE CLIENTES ESPERANDO (VISIBLE EN PANTALLA COMPLETA) ---- */
   .queue-panel {
     position: fixed;
     left: 12px;
     bottom: 12px;
-    top: 136px;
-    z-index: 26;
-    width: 176px;
+    top: 132px;
+    z-index: 28;
+    width: 210px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -257,20 +268,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
-    max-width: 172px;
-    background: rgba(255, 250, 240, 0.84);
+    max-width: 204px;
+    background: rgba(255, 250, 240, 0.90);
     backdrop-filter: blur(7px);
     border: 3px solid var(--ink);
     border-radius: 18px;
-    padding: 10px 8px 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.38);
-    transition: transform 0.25s, border-color 0.25s, opacity 0.25s, background-color 0.25s;
+    padding: 8px 8px 10px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.44);
+    transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
   }
 
   .queue-card.active {
-    background: rgba(255, 251, 235, 0.92);
+    background: rgba(255, 251, 235, 0.94);
     border-color: #eab308;
     box-shadow: 0 0 0 2px rgba(250,204,21,0.45), 0 10px 24px rgba(0,0,0,0.45);
   }
@@ -281,9 +292,33 @@
     transform: translateX(8px) scale(1.04);
   }
 
+  .speech-bubble {
+    width: 100%;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 5px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ink);
+    box-shadow: 0 3px 0 rgba(30,20,14,0.18);
+  }
+  .speech-sticker {
+    display: inline-block;
+    margin-top: 2px;
+    background: #fef9c3;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 9px;
+    font-weight: 900;
+  }
+
   .queue-portrait {
-    width: 136px;
-    height: 235px;
+    width: 168px;
+    height: 248px;
     border-radius: 12px;
     flex-shrink: 0;
     background: transparent;
@@ -294,7 +329,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     text-align: center;
   }
 
@@ -335,7 +370,7 @@
 
   .queue-badge {
     position: absolute;
-    top: -7px;
+    top: -8px;
     right: 6px;
     background: #fde047;
     color: var(--ink);
@@ -344,36 +379,6 @@
     padding: 0 6px;
     font-size: 9px;
     font-weight: 900;
-  }
-
-  .speech-bubble {
-    position: relative;
-    width: 100%;
-    background: #fffdf7;
-    border: 2px solid var(--ink);
-    border-radius: 12px;
-    padding: 5px 7px;
-    font-size: 9.5px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: var(--ink);
-    text-align: center;
-    box-shadow: 0 3px 0 rgba(30,20,14,0.22);
-  }
-  .speech-bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -7px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 7px 6px 0 6px;
-    border-style: solid;
-    border-color: var(--ink) transparent transparent transparent;
-  }
-  .speech-sticker {
-    display: block;
-    font-size: 14px;
-    margin-top: 2px;
   }
 
   .deliver-dock {
@@ -425,7 +430,7 @@
     transition: transform 0.75s cubic-bezier(.22,1,.36,1), opacity 0.75s ease;
   }
 
-  /* ---- ESCENARIO PRINCIPAL SIN BORDES NI MOSTRADOR ---- */
+  /* ---- ESCENARIO PRINCIPAL SIN BORDES ---- */
   .playfield {
     position: fixed;
     inset: 0;
@@ -434,7 +439,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 76px 14px 24px 198px;
+    padding: 92px 14px 24px 232px;
     pointer-events: none;
   }
 
@@ -777,16 +782,16 @@
 
   .hidden { display: none !important; }
 
-  @media (max-width: 680px) {
+  @media (max-width: 720px) {
     .ticket { width: 170px; padding: 8px; font-size: 11px; }
-    .hud-left { max-width: 46vw; }
-    .brand-pill { font-size: 12px; padding: 5px 10px; }
-    .queue-panel { width: 118px; top: 126px; bottom: 8px; left: 8px; }
+    .hud-left { max-width: 52vw; }
+    .brand-pill { font-size: 11px; padding: 4px 10px; }
+    .queue-panel { width: 132px; top: 126px; bottom: 8px; left: 6px; }
     .queue-card { padding: 6px 5px 8px; }
-    .queue-portrait { width: 98px; height: 178px; }
+    .queue-portrait { width: 112px; height: 172px; }
     .queue-name { font-size: 10px; }
     .queue-req { font-size: 9px; }
-    .playfield { padding: 108px 8px 18px 132px; }
+    .playfield { padding: 124px 8px 18px 146px; }
   }
 </style>
 </head>
@@ -798,15 +803,16 @@
 <!-- BARRA SUPERIOR IZQUIERDA -->
 <div class="hud-left">
   <div class="brand-pill">🌿 Armar un faso en la calle</div>
-  <div class="steps-row">
-    <div class="step-pill active" id="pill1">1. Filtro</div>
-    <div class="step-pill" id="pill2">2. Seda y tabaco</div>
-    <div class="step-pill" id="pill3">3. Enrollar y pegar</div>
+  <div class="round-row">
+    <div class="round-chip round">Ronda <span id="roundNumVal">1</span></div>
+    <div class="round-chip goal">🎯 <span id="roundProgVal">0</span>/<span id="roundGoalVal">3</span></div>
+    <div class="round-chip" id="roundTimerPill">⏱️ <span id="roundTimeVal">72</span>s</div>
   </div>
   <div class="steps-row">
-    <div class="step-pill" style="background:rgba(20,14,24,0.72);color:#fde047;border-color:#eab308;">Ronda <span id="roundNumVal">1</span></div>
-    <div class="step-pill" style="background:rgba(20,14,24,0.72);color:#86efac;border-color:#22c55e;">🎯 <span id="roundProgVal">0</span>/<span id="roundGoalVal">3</span></div>
-    <div class="step-pill" id="roundTimerPill" style="background:rgba(20,14,24,0.72);color:#fff;border-color:rgba(255,255,255,0.28);">⏱️ <span id="roundTimeVal">60</span>s</div>
+    <div class="step-pill active" id="pill0">0. Picar</div>
+    <div class="step-pill" id="pill1">1. Filtro</div>
+    <div class="step-pill" id="pill2">2. Seda y tabaco</div>
+    <div class="step-pill" id="pill3">3. Enrollar y pegar</div>
   </div>
 </div>
 
@@ -824,10 +830,11 @@
 
   <div class="ticket">
     <div class="ticket-head">
-      <div class="avatar" id="custAvatar">😎</div>
+      <div class="avatar" id="custAvatar">VI</div>
       <div>
         <div style="font-size:10px;color:#78716c;font-weight:700;" id="ticketNum">Pedido #001</div>
-        <div style="font-size:14px;font-weight:800;" id="custName">Lucía</div>
+        <div style="font-size:13px;font-weight:800;" id="custName">Victor</div>
+        <div class="double-tag hidden" id="doubleTag">DOBLE (2 UNO ARRIBA DEL OTRO)</div>
       </div>
     </div>
     <div class="ticket-req">
@@ -836,22 +843,33 @@
       <span>Tabaco: <strong style="color:#15803d;">Verde · Bien lleno</strong></span>
     </div>
     <div class="ticket-checks">
+      <div class="chk" id="chkGrind">Picado</div>
       <div class="chk" id="chkFold">Acordeón</div>
       <div class="chk" id="chkFilterRoll">Espiral</div>
       <div class="chk" id="chkSeda">Seda</div>
       <div class="chk" id="chkFilterPlace">Filtro</div>
       <div class="chk" id="chkHerb">Tabaco</div>
-      <div class="chk" id="chkLick">Lengua</div>
+      <div class="chk" id="chkLick" style="grid-column:span 2;">Lengua</div>
     </div>
-    <div class="double-badge hidden" id="doubleOrderBadge">⚡ Pedido DOBLE (2 uno arriba del otro)</div>
   </div>
 </div>
 
 <!-- ÁREA DE JUEGO FLOTANTE SOBRE LA CALLE -->
 <main class="playfield">
 
+  <!-- ESTACIÓN 0: PICAPICA RULETA DE CASINO VERDE (3.0s) -->
+  <section id="station0" class="stage">
+    <div class="hint-banner" id="s0Hint">Mantén presionado o gira el picapica de ruleta de casino verde (3.0s)</div>
+    <canvas id="grinderCanvas" class="work-canvas" width="290" height="290" style="cursor:grab;"></canvas>
+    <div class="tools-row">
+      <div class="fill-meter"><div class="fill-meter-bar" id="grindBar"></div></div>
+      <span style="background:rgba(20,14,24,0.78);color:#86efac;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;" id="grindTimeText">0.0s / 3.0s</span>
+    </div>
+    <button class="btn btn-green hidden" id="toStation1Btn">Pasar al Filtro ➜</button>
+  </section>
+
   <!-- ESTACIÓN 1: FILTRO DE CARTÓN -->
-  <section id="station1" class="stage">
+  <section id="station1" class="stage hidden">
     <div class="hint-banner" id="s1Hint">Toca los círculos amarillos para doblar cada pliegue encima del otro</div>
 
     <div class="accordion-scene" id="accordionScene">
@@ -892,7 +910,7 @@
     <div class="tools-row">
       <div class="fill-meter"><div class="fill-meter-bar" id="herbBar"></div></div>
       <span style="background:rgba(20,14,24,0.75);color:#86efac;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;" id="herbPctText">0 / 95 hebras (0%)</span>
-      <button class="btn" id="tapCompactBtn" style="padding:5px 12px;font-size:12px;background:#fef3c7;color:#1e140e;">👌 Golpecitos</button>
+      <button class="btn btn-primary" id="tapCompactBtn" style="padding:5px 12px;font-size:12px;">👌 Golpecitos</button>
     </div>
 
     <button class="btn btn-green hidden" id="toStation3Btn">Ir a Enrollar y Pegar ➜</button>
@@ -919,10 +937,10 @@
 
     <div class="deliver-dock hidden" id="deliverDock">
       <div class="draggable-faso" id="dragFasoBtn" title="Arrastra el faso hacia el cliente activo">
-        🚬 Arrastra a <span id="dragTargetName">Culin</span>
+        🚬 Arrastra a <span id="dragTargetName">Victor</span>
       </div>
       <button class="btn btn-green" id="deliverBtn">
-        🤝 Entregar a <span id="deliverTargetName">Culin</span>
+        🤝 Entregar a <span id="deliverTargetName">Victor</span>
       </button>
     </div>
   </section>
@@ -932,11 +950,11 @@
 <!-- MANOS ANIMADAS EN PRIMERA PERSONA -->
 <canvas id="handsCanvas"></canvas>
 
-<!-- MODAL FINAL -->
+<!-- MODAL FINAL DE PEDIDO -->
 <div class="modal-backdrop hidden" id="resultModal">
   <div class="modal-card">
     <div style="font-size:23px;font-weight:900;">¡Pedido Entregado!</div>
-    <canvas id="resultCigarCanvas" width="310" height="72" style="margin:8px auto 0;display:block;"></canvas>
+    <canvas id="resultCigarCanvas" width="310" height="84" style="margin:8px auto 0;display:block;"></canvas>
     <div class="stars-row" id="resultStars">⭐⭐⭐⭐⭐</div>
     <div class="score-big" id="resultScore">98%</div>
     <div style="font-size:14px;font-weight:800;color:#b45309;" id="resultCoins">+25 monedas 🪙</div>
@@ -953,19 +971,17 @@
   </div>
 </div>
 
-<!-- MODAL FIN DE RONDA / TIEMPO AGOTADO -->
+<!-- MODAL DE FIN DE RONDA / TIEMPO -->
 <div class="modal-backdrop hidden" id="roundModal">
   <div class="modal-card">
-    <div style="font-size:23px;font-weight:900;" id="roundModalTitle">¡Ronda completada!</div>
-    <div style="font-size:13px;font-weight:700;color:#44403c;margin:8px 0;" id="roundModalDesc">Cumpliste el objetivo a tiempo.</div>
+    <div style="font-size:24px;font-weight:900;" id="roundModalTitle">¡Ronda completada!</div>
+    <div style="font-size:13px;font-weight:700;color:#57534e;margin:6px 0;" id="roundModalDesc">Cumpliste el objetivo a tiempo.</div>
     <div class="breakdown">
       <div class="breakdown-row"><span>Ronda</span><span id="rmRound">1</span></div>
       <div class="breakdown-row"><span>Armados</span><span id="rmDone">3 / 3</span></div>
       <div class="breakdown-row"><span>Bonus</span><span id="rmBonus">+$40 🪙</span></div>
     </div>
-    <button class="btn btn-green" id="roundModalBtn" style="width:100%;justify-content:center;">
-      Siguiente ronda ➜
-    </button>
+    <button class="btn btn-green" id="roundModalBtn" style="width:100%;justify-content:center;">Siguiente ronda ➜</button>
   </div>
 </div>
 
@@ -1022,6 +1038,7 @@
     fold: () => { playTone(215, 0.09, 'square', 0.05); playNoise(0.06, 0.06); },
     snap: () => { playTone(320, 0.07, 'triangle', 0.1); setTimeout(() => playTone(480, 0.08, 'sine', 0.09), 40); },
     herb: () => playNoise(0.032, 0.032),
+    tap: () => { playTone(160, 0.05, 'triangle', 0.09); playNoise(0.03, 0.04); },
     lick: () => playTone(520 + Math.random() * 140, 0.045, 'sine', 0.035),
     ok: () => { playTone(523, 0.1); setTimeout(() => playTone(659, 0.12), 80); setTimeout(() => playTone(784, 0.18), 160); },
     bell: () => { playTone(1046, 0.28, 'sine', 0.15); setTimeout(() => playTone(1318, 0.36, 'sine', 0.13), 100); }
@@ -1033,7 +1050,7 @@
   });
 
   // =========================================================================
-  // 2. FONDO DE CALLE URBANA AL ATARDECER (SIEMPRE VISIBLE)
+  // 2. FONDO DE CALLE URBANA AL ATARDECER
   // =========================================================================
   const streetCanvas = $('streetCanvas');
   const sCtx = streetCanvas.getContext('2d');
@@ -1284,18 +1301,21 @@
 
     const w = handsCanvas.width;
     const h = handsCanvas.height;
-    let targetL = { x: w * 0.36, y: h * 0.72 };
+    let targetL = { x: w * 0.38, y: h * 0.72 };
     let targetR = { x: cursor.x + 26, y: cursor.y + 38 };
 
-    if (currentStation === 1) {
-      targetL = { x: w * 0.37, y: h * 0.63 };
+    if (currentStation === 0) {
+      targetL = { x: w * 0.39, y: h * 0.67 };
+      targetR = { x: cursor.x + 18, y: cursor.y + 30 };
+    } else if (currentStation === 1) {
+      targetL = { x: w * 0.39, y: h * 0.63 };
       targetR = { x: cursor.x + 20, y: cursor.y + 34 };
     } else if (currentStation === 2) {
-      targetL = { x: w * 0.27, y: h * 0.68 };
+      targetL = { x: w * 0.30, y: h * 0.68 };
       targetR = { x: cursor.x + 14, y: Math.min(cursor.y + 22, h * 0.60) };
     } else if (currentStation === 3) {
       const spread = 148 - (state.paperRoll / 100) * 52;
-      targetL = { x: w * 0.5 - spread, y: h * 0.64 };
+      targetL = { x: w * 0.54 - spread, y: h * 0.64 };
       targetR = { x: cursor.x + 20, y: cursor.y + 28 };
     }
 
@@ -1305,13 +1325,13 @@
     rightHandPos.y += (targetR.y - rightHandPos.y) * 0.22;
 
     drawHand(leftHandPos.x, leftHandPos.y, 'left', 0.35 + handActionPulse * 0.3);
-    drawHand(rightHandPos.x, rightHandPos.y, 'right', (pointerDownHerb || draggingFilter) ? 0.92 : 0.3 + handActionPulse * 0.45);
+    drawHand(rightHandPos.x, rightHandPos.y, 'right', (pointerDownHerb || draggingFilter || grinderSpinning) ? 0.92 : 0.3 + handActionPulse * 0.45);
 
     requestAnimationFrame(loopHands);
   }
 
   // =========================================================================
-  // 4. SEDAS REALISTAS Y ESTADO DEL JUEGO
+  // 4. SEDAS, PERSONAJES REALISTAS, RONDAS Y ESTADO
   // =========================================================================
   const SEDAS = [
     { id: 'crudo', name: 'Crudo', top: 'rgba(232,208,172,0.82)', mid: 'rgba(244,226,196,0.74)', bot: 'rgba(216,188,146,0.84)', edge: '#b58d58', gum: 'rgba(255,248,225,0.65)', mark: 'rgba(145,108,65,0.16)' },
@@ -1334,17 +1354,17 @@
   };
 
   const CUSTOMERS = [
-    { id: 'culin', name: 'Culin', skin: '#e8b48a', hair: '#27272a', shirt: '#ef4444', hat: 'none', expr: 'chill', vibe: 'Tranca', quote: 'nadie se rie como yo jijiji', sticker: '🫃' },
-    { id: 'victor', name: 'Victor', skin: '#d89b6c', hair: '#451a03', shirt: '#2563eb', hat: 'glasses', expr: 'serious', vibe: 'Exigente', quote: 'mira mi dientitoo!!!', sticker: '🧛' },
-    { id: 'japon', name: 'Japon', skin: '#f3cfa8', hair: '#09090b', shirt: '#16a34a', hat: 'band', expr: 'happy', vibe: 'Rápido', quote: 'FANTASTIC', sticker: '🤮' },
-    { id: 'morcillita', name: 'Morcillita', skin: '#8d5524', hair: '#1c1917', shirt: '#f59e0b', hat: 'cap', expr: 'grin', vibe: 'Goloso', quote: 'mira la cara de lolo culiadoo!!!', sticker: '👻' },
-    { id: 'wuachin', name: 'Wuachin random del Copernico', skin: '#c68642', hair: '#111827', shirt: '#7c3aed', hat: 'visor', expr: 'hyped', vibe: 'Del barrio', quote: 'yy no me sacas la cara, no tengo un peso', sticker: '🦆' }
+    { id: 'victor', name: 'Victor', skin: '#d89b6c', skinDark: '#a56d45', hair: '#451a03', shirt: '#2563eb', shirtDark: '#1d4ed8', pants: '#1f2937', hat: 'glasses', style: 'hoodie', quote: 'mira mi dientitoo!!!', sticker: '🧛 Drácula' },
+    { id: 'morcillita', name: 'Morcillita', skin: '#8d5524', skinDark: '#5e3614', hair: '#1c1917', shirt: '#f59e0b', shirtDark: '#b45309', pants: '#27272a', hat: 'cap', style: 'jacket', quote: 'mira la cara de lolo culiadoo!!!', sticker: '👻 Fantasma' },
+    { id: 'japon', name: 'Japon', skin: '#f3cfa8', skinDark: '#c99c72', hair: '#09090b', shirt: '#16a34a', shirtDark: '#15803d', pants: '#334155', hat: 'band', style: 'tee', quote: 'FANTASTIC', sticker: '🤢 Vomitando' },
+    { id: 'culin', name: 'Culin', skin: '#e8b48a', skinDark: '#b57c52', hair: '#27272a', shirt: '#ef4444', shirtDark: '#b91c1c', pants: '#1e293b', hat: 'none', style: 'hoodie', quote: 'nadie se rie como yo jijiji', sticker: '🤣 Gordo' },
+    { id: 'wuachin', name: 'Wuachin random del Copernico', skin: '#c68642', skinDark: '#8f5b28', hair: '#111827', shirt: '#7c3aed', shirtDark: '#5b21b6', pants: '#0f172a', hat: 'visor', style: 'track', quote: 'yy no me sacas la cara, no tengo un peso', sticker: '🦆 Pato' }
   ];
 
   let coins = 0, starsTotal = 0, served = 0, best = 0, streak = 0;
-  let roundNum = 1, roundGoal = 3, roundDone = 0, roundTimeLeft = 60, roundTimer = null, roundActive = true;
+  let roundNum = 1, roundGoal = 3, roundDone = 0, roundTimeLeft = 72, roundTimer = null, roundActive = true;
   let roundDoubleSlots = new Set();
-  let currentStation = 1;
+  let currentStation = 0;
   let state = {};
   let customerQueue = [];
   let queueCursor = 0;
@@ -1353,11 +1373,102 @@
   let herbsLanded = [];
   let pointerDownHerb = false;
   let draggingFilter = false;
-  let filterPos = { x: 48, y: 54 };
+  let filterPos = { x: 46, y: 26 };
   let pointerCanvas = { x: 300, y: 120 };
   const FILTER_SLOT = { x: 96, y: 184, w: 74, h: 66 };
   const HERB_TARGET = 95;
   const HERB_MAX = 165;
+
+  let grinderSpinning = false;
+  let grinderAnimActive = false;
+  let grinderLastTs = 0;
+  let grinderPointerAngle = 0;
+
+  function getRoundConfig(r) {
+    if (r === 1) return { goal: 3, seconds: 72 };
+    if (r === 2) return { goal: 5, seconds: 195 };
+    if (r === 3) return { goal: 10, seconds: 210 };
+    return { goal: 10 + (r - 3) * 2, seconds: Math.max(150, 210 - (r - 3) * 10) };
+  }
+
+  function pickDoubleSlots(r, goal) {
+    roundDoubleSlots = new Set();
+    if (r !== 3) return;
+    while (roundDoubleSlots.size < 2 && roundDoubleSlots.size < goal) {
+      roundDoubleSlots.add(Math.floor(Math.random() * goal));
+    }
+  }
+
+  function updateHUD() {
+    if ($('coinsVal')) $('coinsVal').textContent = String(coins);
+    if ($('starsTotalVal')) $('starsTotalVal').textContent = String(starsTotal);
+    if ($('bestVal')) $('bestVal').textContent = String(best);
+    if ($('roundNumVal')) $('roundNumVal').textContent = String(roundNum);
+    if ($('roundProgVal')) $('roundProgVal').textContent = String(roundDone);
+    if ($('roundGoalVal')) $('roundGoalVal').textContent = String(roundGoal);
+    if ($('roundTimeVal')) $('roundTimeVal').textContent = String(Math.max(0, roundTimeLeft));
+    const pill = $('roundTimerPill');
+    if (pill) {
+      pill.style.background = roundTimeLeft <= 10 ? '#dc2626' : 'rgba(20, 14, 24, 0.78)';
+      pill.style.borderColor = roundTimeLeft <= 10 ? '#fecaca' : 'rgba(255,255,255,0.28)';
+    }
+  }
+
+  function startRound(r) {
+    roundNum = r;
+    const cfg = getRoundConfig(r);
+    roundGoal = cfg.goal;
+    roundDone = 0;
+    roundTimeLeft = cfg.seconds;
+    roundActive = true;
+    pickDoubleSlots(r, cfg.goal);
+    $('roundModal').classList.add('hidden');
+    if (roundTimer) clearInterval(roundTimer);
+    roundTimer = setInterval(() => {
+      if (!roundActive) return;
+      const resModal = $('resultModal');
+      if (resModal && !resModal.classList.contains('hidden')) return;
+      roundTimeLeft--;
+      updateHUD();
+      if (roundTimeLeft <= 0) {
+        roundActive = false;
+        clearInterval(roundTimer);
+        if (resModal) resModal.classList.add('hidden');
+        $('roundModalTitle').textContent = '¡Se acabó el tiempo!';
+        $('roundModalDesc').textContent = `Te faltaron ${Math.max(0, roundGoal - roundDone)} armados para pasar la ronda ${roundNum}.`;
+        $('rmRound').textContent = String(roundNum);
+        $('rmDone').textContent = `${roundDone} / ${roundGoal}`;
+        $('rmBonus').textContent = '$0 🪙';
+        const btn = $('roundModalBtn');
+        btn.textContent = 'Reintentar ronda ↻';
+        btn.className = 'btn btn-primary';
+        btn.onclick = () => { startRound(roundNum); startNewOrder(true); };
+        $('roundModal').classList.remove('hidden');
+      }
+    }, 1000);
+    updateHUD();
+  }
+
+  function completeRound() {
+    roundActive = false;
+    if (roundTimer) clearInterval(roundTimer);
+    const bonus = 25 + roundNum * 15;
+    coins += bonus;
+    try { localStorage.setItem('tallerV4Coins', String(coins)); } catch (e) {}
+    $('resultModal').classList.add('hidden');
+    $('roundModalTitle').textContent = `¡Ronda ${roundNum} completada!`;
+    $('roundModalDesc').textContent = `Cumpliste el objetivo de ${roundGoal} armados con ${roundTimeLeft}s de sobra.`;
+    $('rmRound').textContent = String(roundNum);
+    $('rmDone').textContent = `${roundDone} / ${roundGoal}`;
+    $('rmBonus').textContent = `+$${bonus} 🪙`;
+    const btn = $('roundModalBtn');
+    btn.textContent = 'Siguiente ronda ➜';
+    btn.className = 'btn btn-green';
+    btn.onclick = () => { startRound(roundNum + 1); startNewOrder(true); };
+    $('roundModal').classList.remove('hidden');
+    sfx.bell();
+    updateHUD();
+  }
 
   function makeCustomerSlot(seqIndex) {
     const profile = CUSTOMERS[queueCursor % CUSTOMERS.length];
@@ -1382,134 +1493,239 @@
     return customerQueue[0];
   }
 
-  function drawPortraitCanvas(canvas, cust, isActive) {
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width, h = canvas.height;
+  function drawPortraitCanvas(canvas, cust) {
+    const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-
-    const profile = (cust && cust.profile) ? cust.profile : (cust || CUSTOMERS[0]);
-    const celebrate = cust && cust.celebrate ? cust.celebrate : 0;
-    const walk = cust && typeof cust.walkProgress === 'number' ? cust.walkProgress : 1;
-    const isWalking = walk < 0.96;
-    const stride = isWalking ? Math.sin(streetTime * 3.8) : 0;
-    const bob = isWalking ? Math.abs(Math.cos(streetTime * 3.8)) * 4 : Math.sin(streetTime * 0.9) * 1.5;
+    const p = cust.profile;
+    const cx = w * 0.5;
+    const walk = typeof cust.walkProgress === 'number' ? cust.walkProgress : 1;
+    const slideOffset = (1 - walk) * -42;
 
     ctx.save();
-    const slideOffset = (1 - walk) * -55;
-    ctx.translate(slideOffset, -bob);
+    ctx.translate(slideOffset, 0);
 
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+    // Sombra suave en el suelo
+    ctx.fillStyle = 'rgba(0,0,0,0.26)';
     ctx.beginPath();
-    ctx.ellipse(w * 0.5, h - 8, w * 0.34, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, h - 8, 42, 8, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const legSwing = stride * 12;
     ctx.strokeStyle = '#1e140e';
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.2;
 
-    ctx.fillStyle = '#273043';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.36 - legSwing * 0.4, h * 0.62, 16, h * 0.28, 7);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.33 - legSwing * 0.6, h * 0.87, 24, 11, 5);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#1f2937';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.52 + legSwing * 0.4, h * 0.62, 16, h * 0.28, 7);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = celebrate > 0 ? '#4ade80' : '#e2e8f0';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.50 + legSwing * 0.6, h * 0.87, 24, 11, 5);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = profile.skin || '#e8b48a';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.22, h * 0.41 - stride * 5, 13, h * 0.21, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.beginPath();
-    const rightArmLift = celebrate > 0 ? -12 : stride * 5;
-    ctx.roundRect(w * 0.65, h * 0.41 + rightArmLift, 13, h * 0.21, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = profile.shirt || '#ef4444';
-    ctx.beginPath();
-    ctx.roundRect(w * 0.30, h * 0.38, w * 0.40, h * 0.27, 14);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = profile.skin || '#e8b48a';
-    ctx.fillRect(w * 0.44, h * 0.33, w * 0.12, 14);
-
-    ctx.fillStyle = profile.skin || '#e8b48a';
-    ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.23, 25, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = profile.hair || '#27272a';
-    ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.19, 26, Math.PI * 1.05, Math.PI * 1.95);
-    ctx.fill();
-
-    if (profile.hat === 'cap') {
-      ctx.fillStyle = '#dc2626';
+    // --- PIERNAS Y PANTALÓN CON TEXTURA ---
+    const drawLeg = (lx, tilt) => {
+      ctx.save();
+      ctx.translate(lx, h * 0.62);
+      ctx.rotate(tilt);
+      const legGrad = ctx.createLinearGradient(-12, 0, 12, 0);
+      legGrad.addColorStop(0, p.pants || '#1f2937');
+      legGrad.addColorStop(0.55, '#334155');
+      legGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = legGrad;
       ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.15, 25, Math.PI, 0);
+      ctx.roundRect(-12, 0, 24, 62, 8);
       ctx.fill();
-      ctx.fillRect(w * 0.47, h * 0.11, 30, 7);
-    } else if (profile.hat === 'visor') {
-      ctx.fillStyle = '#7c3aed';
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.14, 26, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#fde047';
-      ctx.fillRect(w * 0.26, h * 0.13, 46, 6);
-    } else if (profile.hat === 'band') {
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(w * 0.28, h * 0.14, 44, 7);
-    }
+      ctx.moveTo(0, 6); ctx.lineTo(0, 56);
+      ctx.moveTo(-9, 28); ctx.lineTo(8, 31);
+      ctx.moveTo(-8, 42); ctx.lineTo(9, 44);
+      ctx.stroke();
 
-    ctx.fillStyle = '#1e140e';
-    ctx.beginPath();
-    ctx.arc(w * 0.42, h * 0.24, 2.8, 0, Math.PI * 2);
-    ctx.arc(w * 0.58, h * 0.24, 2.8, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (profile.hat === 'glasses') {
       ctx.strokeStyle = '#1e140e';
       ctx.lineWidth = 2;
-      ctx.strokeRect(w * 0.34, h * 0.20, 13, 10);
-      ctx.strokeRect(w * 0.53, h * 0.20, 13, 10);
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.roundRect(-14, 58, 31, 14, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = p.shirt;
+      ctx.fillRect(-12, 62, 26, 4);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-14, 69, 31, 3);
+      ctx.restore();
+    };
+    drawLeg(cx - 17, 0.03);
+    drawLeg(cx + 17, -0.03);
+
+    // --- BRAZOS CON MANGAS Y MANOS ---
+    const drawArm = (ax, side) => {
+      ctx.save();
+      ctx.translate(ax, h * 0.36);
+      ctx.rotate(side * 0.14);
+
+      const armGrad = ctx.createLinearGradient(-10, 0, 10, 0);
+      armGrad.addColorStop(0, p.shirtDark || p.shirt);
+      armGrad.addColorStop(0.5, p.shirt);
+      armGrad.addColorStop(1, p.shirtDark || p.shirt);
+      ctx.fillStyle = armGrad;
+      ctx.beginPath();
+      ctx.roundRect(-10, 0, 20, 44, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      const skinGrad = ctx.createLinearGradient(-8, 38, 8, 66);
+      skinGrad.addColorStop(0, p.skin);
+      skinGrad.addColorStop(1, p.skinDark || p.skin);
+      ctx.fillStyle = skinGrad;
+      ctx.beginPath();
+      ctx.roundRect(-8, 36, 16, 28, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(0, 66, 8, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+    drawArm(cx - 38, 1);
+    drawArm(cx + 38, -1);
+
+    // --- TORSO / ROPA CON TEXTURA Y PLIEGUES ---
+    const torsoGrad = ctx.createLinearGradient(cx - 34, h * 0.34, cx + 34, h * 0.64);
+    torsoGrad.addColorStop(0, p.shirtDark || p.shirt);
+    torsoGrad.addColorStop(0.35, p.shirt);
+    torsoGrad.addColorStop(0.75, p.shirt);
+    torsoGrad.addColorStop(1, p.shirtDark || p.shirt);
+    ctx.fillStyle = torsoGrad;
+    ctx.beginPath();
+    ctx.roundRect(cx - 34, h * 0.34, 68, 76, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.lineWidth = 1;
+    for (let ty = h * 0.38; ty < h * 0.62; ty += 7) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 30, ty);
+      ctx.lineTo(cx + 30, ty);
+      ctx.stroke();
     }
+
+    if (p.style === 'hoodie') {
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cx - 20, h * 0.51, 40, 20, 6);
+      ctx.stroke();
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, h * 0.36); ctx.lineTo(cx - 8, h * 0.46);
+      ctx.moveTo(cx + 8, h * 0.36); ctx.lineTo(cx + 8, h * 0.46);
+      ctx.stroke();
+    } else if (p.style === 'jacket') {
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, h * 0.35);
+      ctx.lineTo(cx, h * 0.64);
+      ctx.stroke();
+    } else if (p.style === 'track') {
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(cx - 28, h * 0.36, 5, 68);
+      ctx.fillRect(cx + 23, h * 0.36, 5, 68);
+    }
+
+    // Cuello
+    ctx.fillStyle = p.skinDark || p.skin;
+    ctx.strokeStyle = '#1e140e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(cx - 10, h * 0.28, 20, 18, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Orejas y cabeza con sombreado
+    ctx.fillStyle = p.skin;
+    ctx.beginPath();
+    ctx.arc(cx - 26, h * 0.21, 6, 0, Math.PI * 2);
+    ctx.arc(cx + 26, h * 0.21, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    const headGrad = ctx.createRadialGradient(cx - 8, h * 0.17, 6, cx, h * 0.21, 30);
+    headGrad.addColorStop(0, p.skin);
+    headGrad.addColorStop(1, p.skinDark || p.skin);
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.ellipse(cx, h * 0.21, 25, 29, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cabello
+    ctx.fillStyle = p.hair || '#27272a';
+    ctx.beginPath();
+    ctx.arc(cx, h * 0.17, 27, Math.PI * 0.98, Math.PI * 2.02);
+    ctx.fill();
+
+    // Accesorios
+    if (p.hat === 'cap') {
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.arc(cx, h * 0.13, 25, Math.PI, 0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.roundRect(cx - 4, h * 0.10, 32, 8, 4); ctx.fill(); ctx.stroke();
+    } else if (p.hat === 'visor') {
+      ctx.fillStyle = '#7c3aed';
+      ctx.beginPath(); ctx.arc(cx, h * 0.13, 26, Math.PI, 0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.roundRect(cx - 26, h * 0.12, 52, 7, 3); ctx.fill(); ctx.stroke();
+    } else if (p.hat === 'band') {
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(cx - 25, h * 0.12, 50, 7);
+    }
+
+    // Cejas, ojos, nariz y boca
+    ctx.strokeStyle = '#1e140e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 15, h * 0.17); ctx.lineTo(cx - 5, h * 0.18);
+    ctx.moveTo(cx + 5, h * 0.18); ctx.lineTo(cx + 15, h * 0.17);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.ellipse(cx - 10, h * 0.21, 5, 3.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 10, h * 0.21, 5, 3.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1e140e';
+    ctx.beginPath();
+    ctx.arc(cx - 10, h * 0.21, 2.2, 0, Math.PI * 2);
+    ctx.arc(cx + 10, h * 0.21, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.hat === 'glasses') {
+      ctx.strokeStyle = '#1e140e';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx - 17, h * 0.18, 13, 9);
+      ctx.strokeRect(cx + 4, h * 0.18, 13, 9);
+      ctx.beginPath(); ctx.moveTo(cx - 4, h * 0.22); ctx.lineTo(cx + 4, h * 0.22); ctx.stroke();
+    }
+
+    ctx.strokeStyle = p.skinDark || '#6b4226';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx, h * 0.21);
+    ctx.lineTo(cx - 2, h * 0.26);
+    ctx.lineTo(cx + 3, h * 0.26);
+    ctx.stroke();
 
     ctx.strokeStyle = '#1e140e';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
-    if (celebrate > 0) {
-      ctx.arc(w * 0.5, h * 0.30, 8, 0, Math.PI);
-    } else if (profile.expr === 'serious') {
-      ctx.moveTo(w * 0.43, h * 0.32);
-      ctx.lineTo(w * 0.57, h * 0.32);
-    } else {
-      ctx.arc(w * 0.5, h * 0.29, 7, 0.15 * Math.PI, 0.85 * Math.PI);
-    }
+    ctx.arc(cx, h * 0.28, 8, 0.1 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
 
-    if (isActive && celebrate > 0) {
+    if (cust.celebrate > 0) {
       ctx.fillStyle = '#15803d';
       ctx.font = '900 13px system-ui';
       ctx.textAlign = 'center';
-      ctx.fillText('¡JOYA!', w * 0.5, h * 0.06);
+      ctx.fillText('¡JOYA!', cx, 16);
     }
 
     ctx.restore();
@@ -1525,21 +1741,21 @@
     card.className = 'queue-card active';
     card.dataset.slotIndex = '0';
 
+    const bubble = document.createElement('div');
+    bubble.className = 'speech-bubble';
+    bubble.innerHTML = `<div>“${slot.profile.quote}”</div><span class="speech-sticker">${slot.profile.sticker}</span>`;
+    card.appendChild(bubble);
+
     const badge = document.createElement('div');
     badge.className = 'queue-badge';
     badge.textContent = slot.celebrate > 0 ? '¡JOYA!' : 'ESPERANDO';
     card.appendChild(badge);
 
-    const bubble = document.createElement('div');
-    bubble.className = 'speech-bubble';
-    bubble.innerHTML = `"${slot.profile.quote}"<span class="speech-sticker">${slot.profile.sticker}</span>`;
-    card.appendChild(bubble);
-
     const portrait = document.createElement('canvas');
     portrait.className = 'queue-portrait';
-    portrait.width = 136;
-    portrait.height = 235;
-    drawPortraitCanvas(portrait, slot, true);
+    portrait.width = 168;
+    portrait.height = 248;
+    drawPortraitCanvas(portrait, slot);
 
     const meta = document.createElement('div');
     meta.className = 'queue-meta';
@@ -1601,17 +1817,17 @@
     if (patienceTimer) clearInterval(patienceTimer);
     patienceTimer = setInterval(() => {
       const slot = customerQueue[0];
-      if (!slot || state.finished || !roundActive) return;
+      if (!slot || state.finished) return;
       let changed = false;
       if (slot.walkProgress < 1) {
-        slot.walkProgress = Math.min(1, slot.walkProgress + 0.22);
+        slot.walkProgress = Math.min(1, slot.walkProgress + 0.25);
         changed = true;
       }
       if (slot.celebrate > 0) {
         slot.celebrate = Math.max(0, slot.celebrate - 1);
         changed = true;
       } else {
-        const drain = 0.55 + Math.min(0.85, (roundNum - 1) * 0.14);
+        const drain = 0.5 + (roundNum - 1) * 0.1;
         slot.patience = Math.max(12, slot.patience - drain);
         changed = true;
       }
@@ -1620,109 +1836,17 @@
   }
 
   function setCheck(id, ok) {
-    $(id).classList.toggle('ok', ok);
-  }
-
-  function updateHUD() {
-    $('coinsVal').textContent = String(coins);
-    $('starsTotalVal').textContent = String(starsTotal);
-    $('bestVal').textContent = String(best);
-    $('roundNumVal').textContent = String(roundNum);
-    $('roundProgVal').textContent = String(roundDone);
-    $('roundGoalVal').textContent = String(roundGoal);
-    $('roundTimeVal').textContent = String(Math.max(0, roundTimeLeft));
-    $('roundTimerPill').classList.toggle('timer-low', roundTimeLeft <= 10);
-  }
-
-  function getRoundConfig(r) {
-    if (r === 1) return { goal: 3, seconds: 60 };
-    if (r === 2) return { goal: 5, seconds: 100 };
-    if (r === 3) return { goal: 10, seconds: 180 };
-    return {
-      goal: 10 + (r - 3) * 2,
-      seconds: Math.max(120, 180 + (r - 3) * 15)
-    };
-  }
-
-  function pickDoubleSlots(goal) {
-    if (roundNum !== 3) return new Set();
-    const indices = Array.from({ length: goal }, (_, i) => i);
-    for (let i = indices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [indices[i], indices[j]] = [indices[j], indices[i]];
-    }
-    return new Set(indices.slice(0, Math.min(2, goal)));
-  }
-
-  function startRound(r) {
-    roundNum = r;
-    const cfg = getRoundConfig(r);
-    roundGoal = cfg.goal;
-    roundDone = 0;
-    roundTimeLeft = cfg.seconds;
-    roundDoubleSlots = pickDoubleSlots(roundGoal);
-    roundActive = true;
-    $('roundModal').classList.add('hidden');
-    if (roundTimer) clearInterval(roundTimer);
-    roundTimer = setInterval(() => {
-      if (!roundActive) return;
-      if (!$('resultModal').classList.contains('hidden')) return;
-      roundTimeLeft--;
-      updateHUD();
-      if (roundTimeLeft <= 0) {
-        roundActive = false;
-        clearInterval(roundTimer);
-        $('resultModal').classList.add('hidden');
-        $('roundModalTitle').textContent = '¡Se acabó el tiempo!';
-        $('roundModalDesc').textContent = `Te faltaron ${Math.max(0, roundGoal - roundDone)} armados en la ronda ${roundNum}.`;
-        $('rmRound').textContent = String(roundNum);
-        $('rmDone').textContent = `${roundDone} / ${roundGoal}`;
-        $('rmBonus').textContent = '$0 🪙';
-        const btn = $('roundModalBtn');
-        btn.textContent = 'Reintentar ronda ↻';
-        btn.className = 'btn btn-primary';
-        btn.onclick = () => {
-          startRound(roundNum);
-          startNewOrder(true);
-        };
-        $('roundModal').classList.remove('hidden');
-      }
-    }, 1000);
-    updateHUD();
-  }
-
-  function completeRound() {
-    roundActive = false;
-    if (roundTimer) clearInterval(roundTimer);
-    const bonus = 25 + roundNum * 15;
-    coins += bonus;
-    try { localStorage.setItem('tallerV4Coins', String(coins)); } catch (e) {}
-    $('resultModal').classList.add('hidden');
-    $('roundModalTitle').textContent = `¡Ronda ${roundNum} completada!`;
-    $('roundModalDesc').textContent = `Cumpliste los ${roundGoal} armados con ${roundTimeLeft}s de sobra.`;
-    $('rmRound').textContent = String(roundNum);
-    $('rmDone').textContent = `${roundDone} / ${roundGoal}`;
-    $('rmBonus').textContent = `+$${bonus} 🪙`;
-    const btn = $('roundModalBtn');
-    btn.textContent = `Ir a Ronda ${roundNum + 1} ➜`;
-    btn.className = 'btn btn-green';
-    btn.onclick = () => {
-      startRound(roundNum + 1);
-      startNewOrder(true);
-    };
-    $('roundModal').classList.remove('hidden');
-    sfx.bell();
-    updateHUD();
+    if ($(id)) $(id).classList.toggle('ok', ok);
   }
 
   function showStation(n) {
     currentStation = n;
-    ['station1', 'station2', 'station3'].forEach((id, i) => $(id).classList.toggle('hidden', i + 1 !== n));
-    ['pill1', 'pill2', 'pill3'].forEach((id, i) => {
+    ['station0', 'station1', 'station2', 'station3'].forEach((id, i) => $(id).classList.toggle('hidden', i !== n));
+    ['pill0', 'pill1', 'pill2', 'pill3'].forEach((id, i) => {
       const p = $(id);
       p.classList.remove('active', 'done');
-      if (i + 1 < n) p.classList.add('done');
-      else if (i + 1 === n) p.classList.add('active');
+      if (i < n) p.classList.add('done');
+      else if (i === n) p.classList.add('active');
     });
   }
 
@@ -1753,6 +1877,118 @@
     });
   }
 
+  // =========================================================================
+  // 5. ESTACIÓN 0: PICAPICA RULETA DE CASINO VERDE (3.0s)
+  // =========================================================================
+  const gCanvas = $('grinderCanvas');
+  const gCtx = gCanvas.getContext('2d');
+
+  function drawGrinder() {
+    const w = gCanvas.width, h = gCanvas.height, cx = w / 2, cy = h / 2, r = 118;
+    gCtx.clearRect(0, 0, w, h);
+
+    gCtx.save();
+    gCtx.translate(cx, cy);
+    gCtx.rotate(state.grindAngle || 0);
+
+    // Aro exterior verde casino
+    gCtx.fillStyle = '#064e3b';
+    gCtx.strokeStyle = '#022c22';
+    gCtx.lineWidth = 6;
+    gCtx.beginPath(); gCtx.arc(0, 0, r, 0, Math.PI * 2); gCtx.fill(); gCtx.stroke();
+
+    // Casilleros tipo ruleta en tonos verdes
+    const segs = 12;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      gCtx.fillStyle = i % 2 === 0 ? '#15803d' : '#14532d';
+      gCtx.beginPath();
+      gCtx.moveTo(0, 0);
+      gCtx.arc(0, 0, r - 12, a0, a1);
+      gCtx.closePath();
+      gCtx.fill();
+      gCtx.strokeStyle = 'rgba(134, 239, 172, 0.35)';
+      gCtx.lineWidth = 2;
+      gCtx.stroke();
+    }
+
+    // Dientes metálicos verdes
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const tx = Math.cos(a) * 56, ty = Math.sin(a) * 56;
+      gCtx.fillStyle = '#4ade80';
+      gCtx.strokeStyle = '#052e16';
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      gCtx.moveTo(tx, ty - 11);
+      gCtx.lineTo(tx + 9, ty + 8);
+      gCtx.lineTo(tx - 9, ty + 8);
+      gCtx.closePath();
+      gCtx.fill(); gCtx.stroke();
+    }
+
+    // Centro de ruleta verde esmeralda
+    gCtx.fillStyle = '#22c55e';
+    gCtx.strokeStyle = '#052e16';
+    gCtx.lineWidth = 4;
+    gCtx.beginPath(); gCtx.arc(0, 0, 26, 0, Math.PI * 2); gCtx.fill(); gCtx.stroke();
+    gCtx.fillStyle = '#dcfce7';
+    gCtx.beginPath(); gCtx.arc(0, 0, 8, 0, Math.PI * 2); gCtx.fill();
+    gCtx.restore();
+  }
+
+  function advanceGrind(dtSec, angleDelta) {
+    if (state.grindDone || !roundActive) return;
+    state.grindAngle = (state.grindAngle || 0) + angleDelta;
+    state.grindTime = Math.min(3.0, (state.grindTime || 0) + dtSec);
+    const pct = Math.min(100, Math.round((state.grindTime / 3.0) * 100));
+    $('grindBar').style.width = pct + '%';
+    $('grindTimeText').textContent = `${state.grindTime.toFixed(1)}s / 3.0s`;
+    if (Math.random() < 0.25) sfx.herb();
+    if (state.grindTime >= 3.0) {
+      state.grindDone = true;
+      grinderSpinning = false;
+      setCheck('chkGrind', true);
+      $('toStation1Btn').classList.remove('hidden');
+      $('s0Hint').textContent = '¡Bien picado! Pasa al filtro de cartón';
+      sfx.ok();
+    }
+  }
+
+  function loopGrinder(ts) {
+    if ($('station0').classList.contains('hidden')) { grinderAnimActive = false; return; }
+    if (!grinderLastTs) grinderLastTs = ts;
+    const dt = Math.min(0.08, (ts - grinderLastTs) / 1000);
+    grinderLastTs = ts;
+    if (grinderSpinning && !state.grindDone) advanceGrind(dt, dt * 7.5);
+    drawGrinder();
+    requestAnimationFrame(loopGrinder);
+  }
+
+  gCanvas.addEventListener('pointerdown', e => {
+    grinderSpinning = true;
+    const r = gCanvas.getBoundingClientRect();
+    grinderPointerAngle = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+    try { gCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  gCanvas.addEventListener('pointermove', e => {
+    if (!grinderSpinning || state.grindDone) return;
+    const r = gCanvas.getBoundingClientRect();
+    const ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+    let da = ang - grinderPointerAngle;
+    while (da > Math.PI) da -= Math.PI * 2;
+    while (da < -Math.PI) da += Math.PI * 2;
+    grinderPointerAngle = ang;
+    if (Math.abs(da) > 0.01) advanceGrind(0.012, da * 1.4);
+  });
+  window.addEventListener('pointerup', () => { grinderSpinning = false; });
+
+  $('toStation1Btn').addEventListener('click', () => { sfx.ok(); showStation(1); });
+
+  // =========================================================================
+  // 6. FILTRO DE CARTÓN Y SEDA REALISTA
+  // =========================================================================
   function drawCardboardFilter(ctx, x, y, w, h, alpha = 1) {
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -1794,7 +2030,6 @@
     ctx.lineTo(ex + er * 0.18, ey - er * 0.45);
     ctx.lineTo(ex + er * 0.32, ey + er * 0.45);
     ctx.stroke();
-
     ctx.restore();
   }
 
@@ -1845,12 +2080,11 @@
     ctx.moveTo(x + 6, y + 8);
     ctx.lineTo(x + w - 6, y + 8);
     ctx.stroke();
-
     ctx.restore();
   }
 
   // =========================================================================
-  // 5. ESTACIÓN 1: DOBLEZ 3D EN ACORDEÓN + ESPIRAL
+  // 7. ESTACIÓN 1: DOBLEZ 3D EN ACORDEÓN + ESPIRAL
   // =========================================================================
   function bindFoldButtons() {
     [0, 1, 2].forEach(idx => {
@@ -1948,7 +2182,7 @@
   });
 
   // =========================================================================
-  // 6. ESTACIÓN 2: SEDA REALISTA, FILTRO MANUAL Y MUCHO TABACO VERDE
+  // 8. ESTACIÓN 2: SEDA REALISTA, FILTRO MANUAL, TABACO Y GOLPECITOS
   // =========================================================================
   const pCanvas = $('paperCanvas');
   const pCtx = pCanvas.getContext('2d');
@@ -1990,6 +2224,14 @@
     sfx.snap();
   }
 
+  $('tapCompactBtn').addEventListener('click', () => {
+    herbsLanded.forEach(h => {
+      h.x = Math.max(178, h.x - (1.8 + Math.random() * 2.4));
+      h.y = Math.min(220, h.y + (Math.random() - 0.3) * 2.2);
+    });
+    sfx.tap();
+  });
+
   pCanvas.addEventListener('pointerdown', e => {
     const pt = getCanvasCoords(pCanvas, e.clientX, e.clientY);
     pointerCanvas = pt;
@@ -2001,7 +2243,7 @@
                       pt.y >= FILTER_SLOT.y - 10 && pt.y <= FILTER_SLOT.y + FILTER_SLOT.h + 10;
       if (hitFilter) {
         draggingFilter = true;
-        pCanvas.setPointerCapture(e.pointerId);
+        try { pCanvas.setPointerCapture(e.pointerId); } catch (err) {}
         return;
       }
       if (hitSlot) {
@@ -2091,11 +2333,12 @@
         drawCardboardFilter(pCtx, FILTER_SLOT.x, FILTER_SLOT.y - 26, FILTER_SLOT.w, FILTER_SLOT.h, 0.96);
       }
 
+      const wind = Math.sin(streetTime * 1.4) * 0.14;
       for (let i = herbsFalling.length - 1; i >= 0; i--) {
         const h = herbsFalling[i];
         h.y += h.vy;
         h.vy += 0.25;
-        h.x += h.vx + Math.sin(streetTime * 1.4 + i) * 0.28;
+        h.x += h.vx + wind;
         h.rot += h.vrot;
         const progress = Math.min(1, herbsLanded.length / HERB_TARGET);
         const moundOffset = Math.sin(((h.x - 180) / 360) * Math.PI) * (20 * progress);
@@ -2155,55 +2398,43 @@
     drawRollCanvas();
   });
 
-  $('tapCompactBtn').addEventListener('click', () => {
-    if (!herbsLanded.length) return;
-    sfx.fold();
-    herbsLanded.forEach(h => {
-      h.x = Math.max(176, h.x - (1.5 + Math.random() * 2.5));
-      h.y = Math.min(226, h.y + (Math.random() - 0.5) * 3);
-    });
-  });
-
   // =========================================================================
-  // 7. ESTACIÓN 3: ENROLLADO 3D (MANTIENE FILTRO VISIBLE) Y LENGUA
+  // 9. ESTACIÓN 3: ENROLLADO Y LENGUA (SOPORTA DOBLE EN RONDA 3)
   // =========================================================================
   const rCanvas = $('rollCanvas');
   const rCtx = rCanvas.getContext('2d');
 
-  function drawRollCanvas() {
-    rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+  function drawOneRoll(ctx, offsetY, hScale = 1) {
     const seda = currentSeda();
     const t = state.paperRoll / 100;
+    const topY = offsetY + t * 24;
+    const h = (118 - t * 62) * hScale;
 
-    const topY = 44 + t * 34;
-    const h = 126 - t * 68;
+    ctx.fillStyle = '#16a34a';
+    ctx.beginPath();
+    ctx.roundRect(124, topY + 6, 386, h - 12, 16);
+    ctx.fill();
 
-    const drawOneLayer = (offsetY, scaleH) => {
-      const lh = Math.max(24, h * scaleH);
-      const ly = topY + offsetY;
-      rCtx.fillStyle = '#16a34a';
-      rCtx.beginPath();
-      rCtx.roundRect(124, ly + 5, 386, lh - 10, 14);
-      rCtx.fill();
+    drawCardboardFilter(ctx, 50, topY + 2, 74, h - 4, 0.98);
 
-      drawCardboardFilter(rCtx, 50, ly + 2, 74, lh - 4, 0.98);
+    ctx.save();
+    ctx.globalAlpha = 0.78 + t * 0.14;
+    drawRealisticPaper(ctx, 48, topY, 464, h, seda, t < 0.6);
+    ctx.restore();
 
-      rCtx.save();
-      rCtx.globalAlpha = 0.78 + t * 0.14;
-      drawRealisticPaper(rCtx, 48, ly, 464, lh, seda, t < 0.6);
-      rCtx.restore();
+    if (t >= 0.95) {
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+      ctx.fillRect(124, topY, (state.lickPct / 100) * 384, 12);
+    }
+  }
 
-      if (t >= 0.95) {
-        rCtx.fillStyle = 'rgba(56, 189, 248, 0.78)';
-        rCtx.fillRect(124, ly, (state.lickPct / 100) * 384, 10);
-      }
-    };
-
+  function drawRollCanvas() {
+    rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
     if (state.isDouble) {
-      drawOneLayer(-26, 0.66);
-      drawOneLayer(26, 0.66);
+      drawOneRoll(rCtx, 12, 0.74);
+      drawOneRoll(rCtx, 98, 0.74);
     } else {
-      drawOneLayer(0, 1);
+      drawOneRoll(rCtx, 44, 1);
     }
   }
 
@@ -2280,6 +2511,7 @@
     }
   }
 
+  // Arrastrar el faso armado hacia el cliente
   let draggingFaso = false;
   let floatingFasoEl = null;
 
@@ -2334,31 +2566,18 @@
     ctx.clearRect(0, 0, c.width, c.height);
     const seda = currentSeda();
 
-    const drawSingle = (y) => {
+    const drawOne = (y, h) => {
       ctx.fillStyle = '#15803d';
-      ctx.beginPath();
-      ctx.roundRect(66, y + 2, 224, 24, 10);
-      ctx.fill();
-      drawCardboardFilter(ctx, 16, y, 56, 28, 1);
-      ctx.save();
-      ctx.globalAlpha = 0.85;
-      drawRealisticPaper(ctx, 14, y, 276, 28, seda, false);
-      ctx.restore();
+      ctx.beginPath(); ctx.roundRect(66, y + 2, 224, h - 4, 12); ctx.fill();
+      drawCardboardFilter(ctx, 16, y, 56, h, 1);
+      ctx.save(); ctx.globalAlpha = 0.85; drawRealisticPaper(ctx, 14, y, 276, h, seda, false); ctx.restore();
     };
 
     if (state.isDouble) {
-      drawSingle(6);
-      drawSingle(38);
+      drawOne(6, 32);
+      drawOne(46, 32);
     } else {
-      ctx.fillStyle = '#15803d';
-      ctx.beginPath();
-      ctx.roundRect(66, 18, 224, 36, 14);
-      ctx.fill();
-      drawCardboardFilter(ctx, 16, 16, 56, 40, 1);
-      ctx.save();
-      ctx.globalAlpha = 0.85;
-      drawRealisticPaper(ctx, 14, 16, 276, 40, seda, false);
-      ctx.restore();
+      drawOne(22, 40);
     }
   }
 
@@ -2380,7 +2599,7 @@
     const patienceBonus = Math.round((slot.patience / 100) * 12);
     streak = total >= 75 ? streak + 1 : 0;
     const streakBonus = Math.min(18, streak * 3);
-    const doubleBonus = state.isDouble ? 18 : 0;
+    const doubleBonus = state.isDouble ? 25 : 0;
     const stars = total >= 95 ? 5 : (total >= 85 ? 4 : (total >= 70 ? 3 : (total >= 50 ? 2 : 1)));
     const earned = Math.max(12, Math.round(total / 2.6) + patienceBonus + streakBonus + doubleBonus);
 
@@ -2401,11 +2620,6 @@
     } catch (e) {}
     updateHUD();
 
-    if (roundDone >= roundGoal) {
-      setTimeout(() => completeRound(), 550);
-      return;
-    }
-
     $('bdFilter').textContent = filterScore + '%';
     $('bdHerb').textContent = herbTotal + '%';
     $('bdRoll').textContent = rollScore + '%';
@@ -2413,11 +2627,15 @@
     $('resultCoins').textContent = `${slot.profile.name} te pagó +$${earned} 🪙 (racha x${Math.max(1, streak)})`;
     $('resultStars').textContent = '⭐'.repeat(stars);
 
-    setTimeout(() => $('resultModal').classList.remove('hidden'), 520);
+    if (roundDone >= roundGoal) {
+      setTimeout(() => completeRound(), 550);
+    } else {
+      setTimeout(() => $('resultModal').classList.remove('hidden'), 520);
+    }
   }
 
   // =========================================================================
-  // 8. INICIAR / SIGUIENTE CLIENTE
+  // 10. INICIAR / SIGUIENTE CLIENTE
   // =========================================================================
   function startNewOrder(advanceQueue = false) {
     if (!customerQueue.length) initQueue();
@@ -2428,7 +2646,11 @@
     const reqSeda = slot.reqSeda;
     const cust = slot.profile;
     const isDouble = roundDoubleSlots.has(roundDone);
+
     state = {
+      grindTime: 0,
+      grindAngle: 0,
+      grindDone: false,
       folds: [false, false, false],
       filterRoll: 0,
       reqSeda,
@@ -2445,6 +2667,8 @@
     filterPos = { x: 46, y: 26 };
     draggingFilter = false;
     pointerDownHerb = false;
+    grinderSpinning = false;
+    grinderLastTs = 0;
 
     renderQueue();
     $('custAvatar').textContent = cust.name.slice(0, 2).toUpperCase();
@@ -2453,9 +2677,14 @@
     $('reqSedaDot').style.background = reqSeda.edge;
     $('reqSedaName').textContent = reqSeda.name;
     $('reqFilterType').textContent = slot.filterType;
-    $('doubleOrderBadge').classList.toggle('hidden', !isDouble);
+    $('doubleTag').classList.toggle('hidden', !isDouble);
 
-    ['chkFold','chkFilterRoll','chkSeda','chkFilterPlace','chkHerb','chkLick'].forEach(id => setCheck(id, false));
+    ['chkGrind','chkFold','chkFilterRoll','chkSeda','chkFilterPlace','chkHerb','chkLick'].forEach(id => setCheck(id, false));
+
+    $('grindBar').style.width = '0%';
+    $('grindTimeText').textContent = '0.0s / 3.0s';
+    $('toStation1Btn').classList.add('hidden');
+    $('s0Hint').textContent = 'Mantén presionado o gira el picapica de ruleta de casino verde (3.0s)';
 
     $('accordionScene').classList.remove('hidden');
     $('segRoot').classList.remove('folded-all');
@@ -2469,15 +2698,11 @@
     $('filterRollSlider').value = 0;
     $('filterRollPct').textContent = '0';
     $('toStation2Btn').classList.add('hidden');
-    $('s1Hint').textContent = isDouble
-      ? '⚡ Pedido DOBLE: arma los pliegues para 2 fasos (uno arriba del otro)'
-      : 'Toca los círculos amarillos para doblar cada pliegue encima del otro';
+    $('s1Hint').textContent = 'Toca los círculos amarillos para doblar cada pliegue encima del otro';
 
     buildSedaPalette();
     pCanvas.style.cursor = 'grab';
-    $('s2Hint').textContent = isDouble
-      ? '⚡ Pedido DOBLE: coloca el filtro y carga bien verde para 2 fasos'
-      : 'Primero arrastra (o toca) tu filtro de cartón al extremo izquierdo del papel';
+    $('s2Hint').textContent = 'Primero arrastra (o toca) tu filtro de cartón al extremo izquierdo del papel';
     $('herbBar').style.width = '0%';
     $('herbPctText').textContent = `0 / ${HERB_TARGET} hebras (0%)`;
     $('toStation3Btn').classList.add('hidden');
@@ -2488,12 +2713,13 @@
     $('deliverDock').classList.add('hidden');
     $('tongueFill').style.width = '0%';
     $('tongueHandle').style.left = '4px';
-    $('s3Hint').textContent = isDouble
-      ? '⚡ Enrolla y pega los 2 fasos apilados (uno arriba del otro)'
-      : 'Desliza para envolver el papel fino alrededor del tabaco verde y del filtro de cartón';
 
     $('resultModal').classList.add('hidden');
-    showStation(1);
+    showStation(0);
+    if (!grinderAnimActive) {
+      grinderAnimActive = true;
+      requestAnimationFrame(loopGrinder);
+    }
     updateHUD();
   }
 
